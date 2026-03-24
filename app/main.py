@@ -32,12 +32,9 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        settings.frontend_url,
+        "https://portfolio-frontend.vercel.app",
         "http://localhost:3000",
         "http://localhost:3001",
-        "http://localhost:3002",
-        "https://*.vercel.app",
-        "https://vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],

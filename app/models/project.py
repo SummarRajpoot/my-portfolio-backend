@@ -17,6 +17,7 @@ class Project(Base):
     featured: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     live_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     github_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    image_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     thumbnail_gradient: Mapped[str | None] = mapped_column(String(100), nullable=True)
     stats_users: Mapped[str | None] = mapped_column(String(20), nullable=True)
     stats_rating: Mapped[str | None] = mapped_column(String(10), nullable=True)

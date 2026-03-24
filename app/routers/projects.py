@@ -76,6 +76,7 @@ async def create_project(
         featured=data.get("featured", False),
         live_url=data.get("live_url"),
         github_url=data.get("github_url"),
+        image_url=data.get("image_url"),
         thumbnail_gradient=data.get("thumbnail_gradient"),
         stats_users=data.get("stats_users"),
         stats_rating=data.get("stats_rating"),

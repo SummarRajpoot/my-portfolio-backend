@@ -12,6 +12,7 @@ class ProjectCreate(BaseModel):
     featured: bool = False
     live_url: Optional[str] = None
     github_url: Optional[str] = None
+    image_url: Optional[str] = None
     thumbnail_gradient: Optional[str] = None
     stats_users: Optional[str] = None
     stats_rating: Optional[str] = None
@@ -28,6 +29,7 @@ class ProjectUpdate(BaseModel):
     featured: Optional[bool] = None
     live_url: Optional[str] = None
     github_url: Optional[str] = None
+    image_url: Optional[str] = None
     thumbnail_gradient: Optional[str] = None
     stats_users: Optional[str] = None
     stats_rating: Optional[str] = None
@@ -47,6 +49,7 @@ class ProjectResponse(BaseModel):
     featured: bool
     live_url: Optional[str]
     github_url: Optional[str]
+    image_url: Optional[str]
     thumbnail_gradient: Optional[str]
     stats_users: Optional[str]
     stats_rating: Optional[str]

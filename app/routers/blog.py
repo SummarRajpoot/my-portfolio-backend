@@ -119,6 +119,7 @@ async def create_blog_post(
         category=data["category"],
         tags=data["tags"],
         thumbnail_gradient=data.get("thumbnail_gradient"),
+        cover_image=data.get("cover_image"),
         featured=data.get("featured", False),
         published=data.get("published", False),
         read_time=read_time,

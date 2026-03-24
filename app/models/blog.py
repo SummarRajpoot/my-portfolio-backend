@@ -17,6 +17,7 @@ class BlogPost(Base):
     category: Mapped[str] = mapped_column(String(100), nullable=False)
     tags: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
     thumbnail_gradient: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    cover_image: Mapped[str | None] = mapped_column(String(500), nullable=True)
     featured: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     published: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     views: Mapped[int] = mapped_column(Integer, nullable=False, default=0)

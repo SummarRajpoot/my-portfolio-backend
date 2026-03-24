@@ -12,6 +12,7 @@ class BlogPostCreate(BaseModel):
     category: str
     tags: List[str] = Field(default_factory=list)
     thumbnail_gradient: Optional[str] = None
+    cover_image: Optional[str] = None
     featured: bool = False
     published: bool = False
     read_time: Optional[str] = None
@@ -27,6 +28,7 @@ class BlogPostUpdate(BaseModel):
     category: Optional[str] = None
     tags: Optional[List[str]] = None
     thumbnail_gradient: Optional[str] = None
+    cover_image: Optional[str] = None
     featured: Optional[bool] = None
     published: Optional[bool] = None
     read_time: Optional[str] = None
@@ -45,6 +47,7 @@ class BlogPostResponse(BaseModel):
     category: str
     tags: List[str]
     thumbnail_gradient: Optional[str]
+    cover_image: Optional[str]
     featured: bool
     published: bool
     views: int
