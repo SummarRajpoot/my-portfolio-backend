@@ -55,12 +55,13 @@ async def create_suggestion(
 @router.get("/public", response_model=List[SuggestionPublicResponse])
 async def get_public_suggestions(
     type: Optional[str] = None,
-    status: Optional[str] = "accepted",
+    status: Optional[str] = None,
+    sort: str = "newest",
     skip: int = 0,
-    limit: int = 20,
+    limit: int = 50,
     db: Session = Depends(get_db)
 ):
-    """Public endpoint to show approved public suggestions."""
+    """Public endpoint to show public suggestions."""
     query = db.query(Suggestion).filter(Suggestion.is_public == True)
     
     if type:
@@ -68,17 +69,26 @@ async def get_public_suggestions(
     if status:
         query = query.filter(Suggestion.status == status)
         
-    suggestions = query.order_by(desc(Suggestion.upvotes), desc(Suggestion.created_at)).offset(skip).limit(limit).all()
+    if sort == "newest":
+        query = query.order_by(desc(Suggestion.created_at))
+    else:
+        query = query.order_by(desc(Suggestion.upvotes), desc(Suggestion.created_at))
+        
+    suggestions = query.offset(skip).limit(limit).all()
     return suggestions
 
-@router.post("/{id}/upvote")
-async def upvote_suggestion(id: int, db: Session = Depends(get_db)):
-    """Public endpoint to upvote a suggestion."""
+@router.post("/{id}/toggle-upvote")
+async def toggle_upvote_suggestion(id: int, action: str = "like", db: Session = Depends(get_db)):
+    """Public endpoint to toggle upvote on a suggestion."""
     suggestion = db.query(Suggestion).filter(Suggestion.id == id).first()
     if not suggestion:
         raise HTTPException(status_code=404, detail="Suggestion not found")
         
-    suggestion.upvotes += 1
+    if action == "like":
+        suggestion.upvotes += 1
+    elif action == "unlike" and suggestion.upvotes > 0:
+        suggestion.upvotes -= 1
+        
     db.commit()
     db.refresh(suggestion)
     

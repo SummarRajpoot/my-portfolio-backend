@@ -34,6 +34,7 @@ class SuggestionResponse(BaseModel):
 class SuggestionPublicResponse(BaseModel):
     id: int
     name: str
+    email: str
     type: str
     title: str
     description: str
